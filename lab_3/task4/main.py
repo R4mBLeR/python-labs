@@ -6,17 +6,17 @@ df = df.drop(columns=['IMEI_number'])
 df = df.drop_duplicates()
 numeric_df = df.select_dtypes(include=[np.number])
 corr_matrix = numeric_df.corr()
-# print("Матрица корреляции: ", corr_matrix)
+print('Информация о данных')
+print(df.info())
 
-# print('Информация о данных')
-# print(df.info())
+print("Матрица корреляции: ", corr_matrix)
 
 df['price_at_GB'] = df['current_price(LKR)']/df['storage']
-# df.head()
+df.head()
 
 summary = df.groupby('Model')['current_price(LKR)'].agg(['count', 'mean', 'median']).reset_index()
 summary.columns = ['Model', 'Count', 'Mean price', 'Median price']
-# print("\nСводная таблица:", summary)
+print("\nСводная таблица:", summary)
 
 fig1 = px.bar(
     summary, 
