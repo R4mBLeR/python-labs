@@ -10,22 +10,17 @@ f = interpolate.CubicSpline(hours, temps)
 t_min = optimize.minimize_scalar(f, bounds=(0, 23), method="bounded")
 t_max = optimize.minimize_scalar(lambda x: -f(x), bounds=(0, 23), method="bounded")
 
-avg_temp = integrate.quad(f, 0, 23)[0] / 23
+avg_temp = f.integrate(0,23) / 23
 
-xs = np.linspace(0, 23, 1000)
-sign = np.sign(f(xs) - NORM)
-idx = np.where(np.diff(sign) != 0)[0]
+g = interpolate.CubicSpline(hours, temps - NORM)
+crossings = g.roots(extrapolate=False)
 
-crossings = [
-    optimize.root_scalar(lambda x: f(x) - NORM, bracket=[xs[i], xs[i + 1]]).root
-    for i in idx
-]
 
 plt.figure(figsize=(10, 6))
 grid = np.linspace(0, 23, 200)
 
-plt.plot(grid, f(grid), "b-", lw=2, label="Кривая температуры")
-plt.scatter(hours, temps, c="k", zorder=5, label="Данные датчика")
+plt.plot(grid, f(grid), color="blue", linestyle="-", lw=2, label="Кривая температуры")
+plt.scatter(hours, temps, color="blue", zorder=5, label="Данные датчика")
 
 for x, y, color, name in [
     (t_min.x, t_min.fun, "yellow", "Минимум"),
