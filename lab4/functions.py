@@ -49,13 +49,18 @@ def group_by_length(words: list) -> dict:
 
 def compress_string(text: str):
     result = ""
+    if(len(text) == 0):
+        return ""
     count = 1
     for i in  range(1, len(text)):
         if text[i]==text[i-1]: 
             count += 1
         else:
-            result += count + text[i-1]
-    result += count + text[i-1]
+            result += str(count) + text[i-1]
+            count = 1
+    result += str(count) + text[i-1]
+    if len(result) > len(text):
+        result = text
     return result
 
 def is_strong_password(password: str) -> bool:
